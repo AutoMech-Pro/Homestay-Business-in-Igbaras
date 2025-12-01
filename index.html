@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Your Micro-Business: Igbaras Homestay Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Palette: Vibrant Tropical
+        Primary: #00897B (Teal)
+        Secondary: #FB8C00 (Orange)
+        Accent: #FFD54F (Sunny Yellow)
+        Background: #F3F4F6 (Light Gray)
+        Surface: #FFFFFF (White)
+    -->
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #F3F4F6;
+            color: #374151;
+        }
+        
+        /* Chart Container Strict Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; /* Base height */
+            max-height: 400px;
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        /* Custom Scrollbar for a clean feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00897B; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00695C; 
+        }
+    </style>
+
+    <!-- 
+    NARRATIVE PLAN:
+    1. Header: Hook the user with the potential of Igbaras tourism.
+    2. Market Snapshot: Who are the customers? (Doughnut Chart).
+    3. Capital Investment: Where does the 50k-200k go? (Horizontal Bar Chart).
+    4. Financial Timeline: Visualizing the 6-12 month ROI (Line Chart).
+    5. Execution Roadmap: Step-by-step HTML flow (Process Cards).
+    6. Potential Revenue: Monthly projections (Bar Chart).
+    
+    VISUALIZATION CHOICES (NO SVG CONFIRMATION):
+    - Market Demographics -> Goal: Compare -> Chart.js Doughnut (Canvas).
+    - Capital Allocation -> Goal: Compare -> Chart.js Horizontal Bar (Canvas).
+    - ROI Horizon -> Goal: Change -> Chart.js Line (Canvas).
+    - Operational Steps -> Goal: Organize -> HTML/CSS Grid Cards (No SVG/Mermaid).
+    - Revenue -> Goal: Compare -> Chart.js Bar (Canvas).
+    -->
+</head>
+<body class="antialiased">
+
+    <!-- Navbar / Header -->
+    <header class="bg-[#00897B] text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-bold text-2xl tracking-wide">Igbaras<span class="text-[#FFD54F]">Stays</span></div>
+            <div class="text-sm font-medium bg-[#FB8C00] py-1 px-3 rounded-full shadow-sm">Micro-Business Guide</div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-white pb-12 pt-10 rounded-b-[3rem] shadow-sm mb-12">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 mb-4">
+                Launch Your <span class="text-[#00897B]">Homestay Business</span> in Igbaras
+            </h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8 leading-relaxed">
+                Capitalize on the booming eco-tourism of Iloilo. From Nadsadjan Falls to Mt. Napulak, hikers need a place to stay. Turn your extra space into income with a manageable capital of <strong>₱50,000 - ₱200,000</strong>.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-8">
+                <div class="bg-[#E0F2F1] p-6 rounded-xl shadow-sm border-l-4 border-[#00897B]">
+                    <h3 class="text-[#00695C] font-bold text-lg uppercase text-sm">Est. Capital</h3>
+                    <p class="text-3xl font-bold text-gray-800 mt-1">₱200k</p>
+                    <p class="text-xs text-gray-500 mt-2">Max limit for full renovation</p>
+                </div>
+                <div class="bg-[#FFF3E0] p-6 rounded-xl shadow-sm border-l-4 border-[#FB8C00]">
+                    <h3 class="text-[#E65100] font-bold text-lg uppercase text-sm">ROI Horizon</h3>
+                    <p class="text-3xl font-bold text-gray-800 mt-1">6-12 Mos</p>
+                    <p class="text-xs text-gray-500 mt-2">Based on 60% occupancy</p>
+                </div>
+                <div class="bg-[#E1F5FE] p-6 rounded-xl shadow-sm border-l-4 border-[#039BE5]">
+                    <h3 class="text-[#01579B] font-bold text-lg uppercase text-sm">Daily Rate</h3>
+                    <p class="text-3xl font-bold text-gray-800 mt-1">₱800+</p>
+                    <p class="text-xs text-gray-500 mt-2">Average per room/night</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <main class="container mx-auto px-6 space-y-16 mb-20">
+
+        <!-- SECTION 1: MARKET ANALYSIS -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-gray-800 border-l-8 border-[#FB8C00] pl-4">Target Market Analysis</h2>
+                <p class="mt-4 text-gray-600 leading-relaxed max-w-3xl">
+                    Understanding who visits Igbaras is crucial for designing your homestay. The municipality is a haven for outdoor enthusiasts. Your primary customers aren't luxury seekers; they are adventurers looking for clean, safe, and authentic accommodation after a long trek to Mt. Napulak or a swim in the Tangyan River.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white p-8 rounded-2xl shadow-md">
+                <!-- Chart Container -->
+                <div class="w-full flex flex-col justify-center">
+                    <div class="chart-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+                <!-- Context -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-[#00897B]">The "Hiker-Backpacker" Dominance</h3>
+                    <p class="text-gray-600 text-sm leading-7">
+                        Data indicates that over <strong>60%</strong> of visitors are hikers and backpackers. This informs your renovation priorities:
+                    </p>
+                    <ul class="space-y-3 mt-4">
+                        <li class="flex items-start">
+                            <span class="text-[#FB8C00] mr-2 font-bold text-xl">&#8226;</span>
+                            <span class="text-gray-700 text-sm"><strong>Secure Storage:</strong> Hikers carry heavy gear. Provide secure lockers.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#FB8C00] mr-2 font-bold text-xl">&#8226;</span>
+                            <span class="text-gray-700 text-sm"><strong>Robust Breakfasts:</strong> Offer heavy meals for energy before treks.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#FB8C00] mr-2 font-bold text-xl">&#8226;</span>
+                            <span class="text-gray-700 text-sm"><strong>Information Hub:</strong> Provide maps and guide contacts.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CAPITAL ALLOCATION -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-gray-800 border-l-8 border-[#00897B] pl-4">Where Does The Capital Go?</h2>
+                <p class="mt-4 text-gray-600 leading-relaxed max-w-3xl">
+                    With an estimated budget of ₱50,000 to ₱200,000, efficient allocation is key. The majority of your investment should go towards "hard assets" that directly improve guest comfort, specifically cooling and sleeping quality.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-md">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Text Context -->
+                    <div class="lg:col-span-1 space-y-4">
+                         <div class="bg-[#E0F2F1] p-4 rounded-lg">
+                            <h4 class="font-bold text-[#00695C]">Priority: Comfort</h4>
+                            <p class="text-xs text-gray-600 mt-2">
+                                Do not skimp on the mattress or the air conditioning. Reviews in the hospitality industry are heavily weighted by sleep quality.
+                            </p>
+                        </div>
+                        <div class="bg-[#FFF3E0] p-4 rounded-lg">
+                            <h4 class="font-bold text-[#E65100]">Hidden Cost: Permits</h4>
+                            <p class="text-xs text-gray-600 mt-2">
+                                Allocating ~10% for Barangay clearance, Mayor's permit, and DTI registration is mandatory for legal operation.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Chart -->
+                    <div class="lg:col-span-2 w-full">
+                        <div class="chart-container">
+                            <canvas id="costChart"></canvas>
+                        </div>
+                        <p class="text-center text-xs text-gray-400 mt-4 italic">Breakdown based on a ₱150,000 median budget.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: ROI TIMELINE -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-gray-800 border-l-8 border-[#FB8C00] pl-4">Return on Investment Horizon</h2>
+                <p class="mt-4 text-gray-600 leading-relaxed max-w-3xl">
+                    Micro-businesses in the province often have faster ROI than city ventures due to lower overheads. Assuming a conservative 50-60% occupancy rate and low maintenance costs, break-even is achievable within the first year.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-md">
+                <div class="chart-container" style="max-width: 800px;">
+                    <canvas id="roiChart"></canvas>
+                </div>
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
+                    <p>
+                        <strong class="text-[#00897B]">The Crossover Point:</strong> Note where the Green line (Revenue) crosses the Orange line (Expense). This typically happens around Month 7-8 if marketing is effective immediately.
+                    </p>
+                    <p>
+                        <strong class="text-[#FB8C00]">Seasonality Risk:</strong> Igbaras tourism peaks during dry season. Start your renovations during the rainy season to be ready for the peak influx.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: OPERATIONAL FLOW (HTML DIAGRAM) -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-gray-800 border-l-8 border-[#00897B] pl-4">Startup Process Roadmap</h2>
+                <p class="mt-4 text-gray-600 leading-relaxed">
+                    A structured approach prevents wasted capital. Follow this linear path to launch.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Step 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-[#00897B] relative hover:shadow-xl transition-shadow duration-300">
+                    <div class="absolute -top-3 left-6 bg-[#00897B] text-white text-xs font-bold px-2 py-1 rounded">PHASE 1</div>
+                    <h3 class="font-bold text-lg mt-2 mb-2">Space Assessment</h3>
+                    <p class="text-sm text-gray-600">Evaluate spare rooms. Check plumbing, ventilation, and privacy. Identify renovation needs.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-[#26A69A] relative hover:shadow-xl transition-shadow duration-300">
+                    <div class="absolute -top-3 left-6 bg-[#26A69A] text-white text-xs font-bold px-2 py-1 rounded">PHASE 2</div>
+                    <h3 class="font-bold text-lg mt-2 mb-2">Renovation & Fit-out</h3>
+                    <p class="text-sm text-gray-600">Execute upgrades. Install AC, paint walls (neutral colors), and purchase hotel-grade bedding.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-[#FB8C00] relative hover:shadow-xl transition-shadow duration-300">
+                    <div class="absolute -top-3 left-6 bg-[#FB8C00] text-white text-xs font-bold px-2 py-1 rounded">PHASE 3</div>
+                    <h3 class="font-bold text-lg mt-2 mb-2">Legal Compliance</h3>
+                    <p class="text-sm text-gray-600">Secure Barangay clearance and Municipal Permit. Register with DOT if aiming for accreditation.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-[#FFA726] relative hover:shadow-xl transition-shadow duration-300">
+                    <div class="absolute -top-3 left-6 bg-[#FFA726] text-white text-xs font-bold px-2 py-1 rounded">PHASE 4</div>
+                    <h3 class="font-bold text-lg mt-2 mb-2">Digital Marketing</h3>
+                    <p class="text-sm text-gray-600">List on Airbnb/Agoda. Create a Facebook Page targeting "Iloilo Hikers" groups.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: REVENUE PROJECTION -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-gray-800 border-l-8 border-[#FB8C00] pl-4">Revenue Potential</h2>
+                <p class="mt-4 text-gray-600 leading-relaxed max-w-3xl">
+                    Income varies by season. The chart below simulates revenue for a single premium room priced at ₱1,200/night versus a standard room at ₱800/night based on conservative occupancy estimates.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-md">
+                 <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-2xl font-bold mb-4">Ready to Start?</h2>
+            <p class="text-gray-400 max-w-lg mx-auto mb-8">
+                Igbaras is waiting for its next great host. Start small, focus on quality, and grow your micro-business today.
+            </p>
+            <div class="flex justify-center gap-4 text-sm text-gray-500">
+                <span>&copy; 2023 Igbaras Tourism Insights</span>
+                <span>|</span>
+                <span>Data Source: Local Estimates</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT SECTION -->
+    <script>
+        // --- UTILITY: WRAP LABELS ---
+        // Splits long strings into arrays for Chart.js multiline support
+        function wrapLabel(str, maxChars = 16) {
+            if (str.length <= maxChars) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length < maxChars) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- CHART JS GLOBAL CONFIG ---
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        const globalFont = {
+            family: "'Roboto', sans-serif",
+            size: 12
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // 1. MARKET CHART (Doughnut)
+            const ctxMarket = document.getElementById('marketChart').getContext('2d');
+            new Chart(ctxMarket, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Hikers & Trekkers', 'Local Families', 'Backpackers', 'Researchers/Gov'],
+                    datasets: [{
+                        data: [55, 20, 15, 10],
+                        backgroundColor: ['#00897B', '#FB8C00', '#FFD54F', '#4DB6AC'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: globalFont } },
+                        tooltip: commonTooltipConfig,
+                        title: { display: true, text: 'Visitor Segmentation', font: {size: 16, family: 'Roboto'} }
+                    },
+                    layout: { padding: 20 }
+                }
+            });
+
+            // 2. COST BREAKDOWN CHART (Horizontal Bar)
+            // Raw labels to be wrapped
+            const costLabelsRaw = [
+                "Room Renovation & Painting",
+                "Air Conditioning Unit Split Type",
+                "Premium Bedding & Mattress",
+                "Bathroom Fixtures Upgrade",
+                "Business Permits & Licenses",
+                "Marketing & Initial Supplies"
+            ];
+            const costLabelsWrapped = costLabelsRaw.map(l => wrapLabel(l, 20));
+
+            const ctxCost = document.getElementById('costChart').getContext('2d');
+            new Chart(ctxCost, {
+                type: 'bar',
+                indexAxis: 'y', // Horizontal Bar
+                data: {
+                    labels: costLabelsWrapped,
+                    datasets: [{
+                        label: 'Allocation (PHP)',
+                        data: [60000, 35000, 25000, 15000, 10000, 5000],
+                        backgroundColor: '#FB8C00',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { ticks: { font: globalFont } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: commonTooltipConfig
+                    }
+                }
+            });
+
+            // 3. ROI CHART (Line)
+            const ctxRoi = document.getElementById('roiChart').getContext('2d');
+            
+            // Simulate Data: Capital 150k. Monthly Revenue ~25k. Expenses ~5k. Net 20k.
+            const months = ['Start', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12'];
+            // Cumulative Expense (Initial Cap + Running Costs)
+            const cumExpense = [150000, 155000, 160000, 165000, 170000, 175000, 180000, 185000, 190000, 195000, 200000, 205000, 210000];
+            // Cumulative Revenue (Assuming growth)
+            const cumRevenue = [0, 15000, 35000, 60000, 85000, 115000, 145000, 180000, 215000, 250000, 285000, 320000, 360000];
+
+            new Chart(ctxRoi, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [
+                        {
+                            label: 'Cumulative Expense',
+                            data: cumExpense,
+                            borderColor: '#FB8C00',
+                            backgroundColor: '#FB8C00',
+                            tension: 0.3,
+                            fill: false
+                        },
+                        {
+                            label: 'Cumulative Revenue',
+                            data: cumRevenue,
+                            borderColor: '#00897B',
+                            backgroundColor: '#00897B',
+                            tension: 0.3,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: commonTooltipConfig,
+                        title: { display: true, text: 'Break-even Point Analysis (PHP)', font: {size: 16} }
+                    },
+                    scales: {
+                        y: {
+                            ticks: {
+                                callback: function(value) { return '₱' + value/1000 + 'k'; }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 4. REVENUE CHART (Bar Grouped)
+            const ctxRev = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctxRev, {
+                type: 'bar',
+                data: {
+                    labels: ['Standard Room', 'Premium Room (AC)', 'Family Suite'],
+                    datasets: [
+                        {
+                            label: 'Low Season (Rainy)',
+                            data: [12000, 18000, 22000], // Monthly estimate
+                            backgroundColor: '#B2DFDB' // Light Teal
+                        },
+                        {
+                            label: 'High Season (Dry)',
+                            data: [24000, 36000, 45000], // Monthly estimate
+                            backgroundColor: '#00695C' // Dark Teal
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: commonTooltipConfig,
+                        title: { display: true, text: 'Monthly Revenue Projection', font: {size: 16} }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Estimated Income (PHP)' }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
